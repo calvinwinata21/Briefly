@@ -219,7 +219,7 @@
             </div>
 
             <!-- Right Card: Interactive Live Output Preview (Indigo Glow) -->
-            <div class="glow-card-indigo rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-4 relative overflow-hidden">
+            <div class="glow-card-indigo rounded-2xl p-6 sm:p-7 flex flex-col justify-start gap-5 relative overflow-hidden">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">Pratinjau Luaran AI</span>
@@ -244,7 +244,7 @@
                 </div>
 
                 <!-- Tab Panel 1: Interactive Slide Carousel -->
-                <div role="tabpanel" aria-labelledby="tab-preview-slide" tabindex="0" class="flex-1 flex flex-col justify-between space-y-3">
+                <div role="tabpanel" aria-labelledby="tab-preview-slide" tabindex="0" class="flex flex-col gap-3">
                     <div class="rounded-xl p-5 border border-amber-400/25 flex flex-col justify-between min-h-[250px]"
                          style="background: linear-gradient(145deg, #003366 0%, #070B14 75%, rgba(255, 204, 0, 0.14) 100%);">
                         <div class="flex items-center justify-between text-[10px] font-mono">
