@@ -21,12 +21,24 @@ class MediaProductionSystemTest extends TestCase
 
     public function test_guest_is_redirected_to_login(): void
     {
-        $response = $this->get('/');
-        $response->assertRedirect(route('login'));
+        $landingResponse = $this->get('/');
+        $landingResponse->assertStatus(200);
+        $landingResponse->assertSee('Masuk ke Sistem');
+
+        $protectedResponse = $this->get(route('designer.dashboard'));
+        $protectedResponse->assertRedirect(route('login'));
     }
 
     public function test_user_can_login_with_seeded_credentials(): void
     {
+        $loginPage = $this->get(route('login'));
+        $loginPage->assertStatus(200);
+        $loginPage->assertSee(route('login.demo'));
+
+        $demoPage = $this->get(route('login.demo'));
+        $demoPage->assertStatus(200);
+        $demoPage->assertSee('admin@himpunan.or.id');
+
         $response = $this->post(route('login.post'), [
             'email' => 'designer@himpunan.or.id',
             'password' => 'password123',

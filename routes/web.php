@@ -25,11 +25,12 @@ Route::get('/', function () {
         };
     }
 
-    return redirect()->route('login');
+    return view('welcome');
 });
 
 // Authentication & Quick Switcher
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::get('/demo-accounts', [AuthController::class, 'showDemoAccounts'])->name('login.demo');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::post('/switch-role', [AuthController::class, 'switchRole'])->name('switch.role');

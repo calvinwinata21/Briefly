@@ -23,6 +23,18 @@ class AuthController extends Controller
     }
 
     /**
+     * Show dedicated demo account selection page.
+     */
+    public function showDemoAccounts(): View|RedirectResponse
+    {
+        if (Auth::check()) {
+            return $this->redirectBasedOnRole(Auth::user());
+        }
+
+        return view('auth.demo-accounts');
+    }
+
+    /**
      * Handle login authentication.
      */
     public function login(Request $request): RedirectResponse
