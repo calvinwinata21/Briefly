@@ -39,19 +39,23 @@ Route::middleware(['auth', 'role:requester,designer,admin'])->prefix('requester'
     Route::get('/create', [BriefController::class, 'create'])->name('create');
     Route::post('/briefs', [BriefController::class, 'store'])->name('store');
     Route::get('/history', [BriefController::class, 'index'])->name('history');
+    Route::delete('/history/clear-all', [BriefController::class, 'destroyAll'])->name('destroyAll');
     Route::get('/briefs/{brief}', [BriefController::class, 'show'])->name('show');
     Route::get('/briefs/{brief}/revise', [BriefController::class, 'revise'])->name('revise');
     Route::post('/briefs/{brief}/revise', [BriefController::class, 'submitRevision'])->name('revise.post');
+    Route::delete('/briefs/{brief}', [BriefController::class, 'destroy'])->name('destroy');
 });
 
 // Designer Group (Lead Designer Specialist / HITL Review)
 Route::middleware(['auth', 'role:designer,admin'])->prefix('designer')->name('designer.')->group(function () {
     Route::get('/dashboard', [DesignerReviewController::class, 'index'])->name('dashboard');
+    Route::delete('/dashboard/clear-all', [DesignerReviewController::class, 'destroyAll'])->name('destroyAll');
     Route::get('/drafts/{draft}', [DesignerReviewController::class, 'show'])->name('detail');
     Route::post('/drafts/{draft}/approve', [DesignerReviewController::class, 'approve'])->name('approve');
     Route::post('/drafts/{draft}/reject', [DesignerReviewController::class, 'reject'])->name('reject');
     Route::post('/drafts/{draft}/update', [DesignerReviewController::class, 'update'])->name('update');
     Route::get('/drafts/{draft}/export/{format}', [DesignerReviewController::class, 'export'])->name('export');
+    Route::delete('/drafts/{draft}', [DesignerReviewController::class, 'destroy'])->name('destroy');
 });
 
 // Administrator Group (Head of Media Admin / RAG & Config)

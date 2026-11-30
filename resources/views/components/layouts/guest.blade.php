@@ -22,10 +22,10 @@
     </main>
 
     <!-- Global Toast Container -->
-    <div id="toast-container" aria-live="polite"></div>
+    <div id="toast-container" role="region" aria-label="Notifikasi" aria-live="polite"></div>
 
     <!-- Footer -->
-    <footer class="relative z-10 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F19] py-4 text-center text-xs text-slate-500">
+    <footer class="relative z-10 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F19] py-4 text-center text-xs text-slate-500 dark:text-slate-400 transition-colors">
         <div class="max-w-7xl mx-auto px-4">
             Briefly : Asisten Produksi Media dan Desain Kampus • Himpunan Mahasiswa
         </div>

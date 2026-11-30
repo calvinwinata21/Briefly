@@ -4,7 +4,8 @@
  */
 
 // 1. Common Modules (Shared UI & Controls)
-import { showToast } from './common/toast.js';
+import { showToast, initFlashAlerts } from './common/toast.js';
+import { initConfirmDialogs } from './common/confirmDialog.js';
 import { initThemeToggle } from './common/themeToggle.js';
 import { initQuickSwitcher } from './common/quickSwitcher.js';
 
@@ -30,6 +31,8 @@ initThemeToggle();
 document.addEventListener('DOMContentLoaded', () => {
     // Common / Global UI
     initQuickSwitcher();
+    initConfirmDialogs();
+    initFlashAlerts();
 
     // Admin Features
     initGuidelines();

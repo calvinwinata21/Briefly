@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreBriefRequest;
 use App\Models\Brief;
+use App\Models\User;
 use App\Services\AiAgentOrchestrator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
@@ -104,5 +105,48 @@ class BriefController extends Controller
         $brief->load(['mediaDrafts.reviewer', 'user']);
 
         return view('requester.show-brief', compact('brief'));
+    }
+
+    /**
+     * Remove the specified brief and its associated drafts from history.
+     */
+    public function destroy(Brief $brief): RedirectResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        if ($user->role === 'requester' && $brief->user_id !== $user->id) {
+            abort(403, 'Anda tidak memiliki hak akses untuk menghapus brief ini.');
+        }
+
+        $title = $brief->event_title;
+        $brief->delete();
+
+        return redirect()->route('requester.history')
+            ->with('success', "Riwayat brief \"{$title}\" berhasil dihapus.");
+    }
+
+    /**
+     * Clear all brief history for the current scope.
+     */
+    public function destroyAll(): RedirectResponse
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        $query = Brief::query();
+        if ($user && $user->role === 'requester') {
+            $query->where('user_id', $user->id);
+        }
+
+        $briefs = $query->get();
+        $count = $briefs->count();
+
+        foreach ($briefs as $brief) {
+            $brief->delete();
+        }
+
+        return redirect()->route('requester.history')
+            ->with('success', "Berhasil menghapus seluruh riwayat brief ({$count} data).");
     }
 }

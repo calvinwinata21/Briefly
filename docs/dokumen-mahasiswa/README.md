@@ -25,6 +25,7 @@ Folder ini memuat seluruh berkas tugas, laporan pengamatan, evaluasi sistematis,
 | **11** | [`11-refleksi-akhir-uas-m16.md`](11-refleksi-akhir-uas-m16.md) | Minggu 16 | **Sikap & Prof. (2%)** | Lembar refleksi 1 halaman menjawab 4 pertanyaan kritis menjelang UAS. |
 | **12** | [`12-bank-pertanyaan-dan-jawaban-pertanggungjawaban.md`](12-bank-pertanyaan-dan-jawaban-pertanggungjawaban.md) | Minggu 8 & 16 | Viva UTS/UAS | Jawaban argumentatif dan beralasan atas seluruh 77 pertanyaan Lampiran E untuk mempertahankan produk. |
 | **13** | [`catatan-pemakaian.md`](catatan-pemakaian.md) | Minggu 3–16 | Audit Finansial | Buku besar pemakaian komputasi token nyata dan akumulasi biaya Gemini Flash (Total: Rp 822,44). |
+| **14** | [`14-laporan-progress-terbaru-dan-spesifikasi-rag.md`](14-laporan-progress-terbaru-dan-spesifikasi-rag.md) | Terkini (M16+) | **Laporan Progres & Viva** | Laporan komprehensif progres sistem terkini, arsitektur & cara kerja RAG, daftar berkas kode RAG, serta panduan presentasi dosen. |
 
 ---
 

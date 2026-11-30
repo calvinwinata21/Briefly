@@ -13,6 +13,23 @@
             </div>
 
             <div class="flex items-center gap-2">
+                @if($stats['total'] > 0)
+                    <form action="{{ route('designer.destroyAll') }}" method="POST"
+                        data-confirm="Semua ({{ $stats['total'] }}) riwayat draf dan brief akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan."
+                        data-confirm-title="Hapus Semua Riwayat?"
+                        data-confirm-button="Ya, Hapus Semua"
+                        data-confirm-variant="danger">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer" title="Hapus Semua Riwayat Draf">
+                            <svg class="w-3.5 h-3.5 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            <span>Hapus Semua Riwayat</span>
+                        </button>
+                    </form>
+                @endif
+
                 <a href="{{ route('requester.create') }}" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition-colors">
                     + Input Uji Coba Brief
                 </a>
@@ -172,9 +189,26 @@
                                 {{ $draft->created_at->diffForHumans() }}
                             </span>
 
-                            <a href="{{ route('designer.detail', $draft) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#003366] hover:bg-[#002244] text-xs font-semibold text-white transition-colors shadow-xs">
-                                <span>Buka Review</span>
-                            </a>
+                            <div class="flex items-center gap-2">
+                                <form action="{{ route('designer.destroy', $draft) }}" method="POST"
+                                    data-confirm="Riwayat draf dan brief &quot;{{ $eventName }}&quot; akan dihapus secara permanen."
+                                    data-confirm-title="Hapus Riwayat Draf?"
+                                    data-confirm-button="Ya, Hapus"
+                                    data-confirm-variant="danger">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="inline-flex items-center justify-center p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 hover:border-rose-500/40 text-xs transition-colors cursor-pointer" title="Hapus Riwayat">
+                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                        <span class="sr-only">Hapus</span>
+                                    </button>
+                                </form>
+
+                                <a href="{{ route('designer.detail', $draft) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#003366] hover:bg-[#002244] text-xs font-semibold text-white transition-colors shadow-xs">
+                                    <span>Buka Review</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 @endforeach

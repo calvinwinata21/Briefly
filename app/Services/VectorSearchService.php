@@ -22,7 +22,12 @@ class VectorSearchService
 
         $scoredChunks = [];
         foreach ($chunks as $chunk) {
-            $chunkText = ($chunk['topic'] ?? '').' '.($chunk['content'] ?? '').' '.implode(' ', $chunk['embedding_keywords'] ?? []);
+            $topic = $chunk['topic'] ?? $chunk['rule_title'] ?? 'Aturan Brand';
+            $keywords = $chunk['embedding_keywords'] ?? $chunk['keywords'] ?? [];
+            $content = $chunk['content'] ?? '';
+            $chunkId = (string) ($chunk['code'] ?? $chunk['chunk_id'] ?? 'chunk_'.uniqid());
+
+            $chunkText = $topic.' '.$content.' '.implode(' ', $keywords);
             $chunkWords = $this->tokenize($chunkText);
 
             // Compute similarity based on word overlap and keyword weighting
@@ -31,7 +36,7 @@ class VectorSearchService
                 if (in_array($word, $chunkWords)) {
                     $score += 1.5;
                 }
-                if (in_array($word, $chunk['embedding_keywords'] ?? [])) {
+                if (in_array($word, $keywords)) {
                     $score += 3.0;
                 }
             }
@@ -40,9 +45,9 @@ class VectorSearchService
             $score = round(min(1.0, 0.45 + ($score * 0.1)), 2);
 
             $scoredChunks[] = [
-                'chunk_id' => $chunk['chunk_id'] ?? 'chunk_'.uniqid(),
-                'topic' => $chunk['topic'] ?? 'Aturan Brand',
-                'content' => $chunk['content'] ?? '',
+                'chunk_id' => $chunkId,
+                'topic' => $topic,
+                'content' => $content,
                 'similarity_score' => $score,
             ];
         }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Brief;
 use App\Models\MediaDraft;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -200,5 +201,41 @@ class DesignerReviewController extends Controller
         }, "briefly-{$jobId}.json", [
             'Content-Type' => 'application/json',
         ]);
+    }
+
+    /**
+     * Remove the specified media draft / brief history.
+     */
+    public function destroy(MediaDraft $draft): RedirectResponse
+    {
+        $brief = $draft->brief;
+        $title = $brief ? $brief->event_title : 'Draf';
+
+        if ($brief) {
+            $brief->delete();
+        } else {
+            $draft->delete();
+        }
+
+        return redirect()->route('designer.dashboard')
+            ->with('success', "Riwayat \"{$title}\" berhasil dihapus.");
+    }
+
+    /**
+     * Clear all media drafts and briefs history.
+     */
+    public function destroyAll(): RedirectResponse
+    {
+        $count = MediaDraft::count();
+        $briefs = Brief::all();
+
+        foreach ($briefs as $brief) {
+            $brief->delete();
+        }
+
+        MediaDraft::query()->delete();
+
+        return redirect()->route('designer.dashboard')
+            ->with('success', "Berhasil menghapus seluruh riwayat draf & brief ({$count} data).");
     }
 }

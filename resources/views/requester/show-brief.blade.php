@@ -9,13 +9,33 @@
                 <span>Kembali ke Riwayat Brief</span>
             </a>
 
-            @if(auth()->user()->role === 'designer' || auth()->user()->role === 'admin')
-                @if($brief->latestDraft)
-                    <a href="{{ route('designer.detail', $brief->latestDraft) }}" class="px-3.5 py-1.5 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-500/40 text-xs font-semibold text-indigo-200 transition-colors">
-                        Buka di Review Dashboard (HITL)
-                    </a>
+            <div class="flex items-center gap-2">
+                @if(auth()->user()->role === 'admin' || auth()->user()->role === 'designer' || auth()->id() === $brief->user_id)
+                    <form action="{{ route('requester.destroy', $brief) }}" method="POST"
+                        data-confirm="Riwayat brief &quot;{{ $brief->event_title }}&quot; beserta semua draf terkait akan dihapus permanen."
+                        data-confirm-title="Hapus Riwayat Brief?"
+                        data-confirm-button="Ya, Hapus"
+                        data-confirm-variant="danger"
+                        class="inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-xs font-semibold text-rose-300 transition-colors flex items-center gap-1.5 cursor-pointer" title="Hapus Riwayat Brief">
+                            <svg class="w-3.5 h-3.5 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            <span>Hapus Brief</span>
+                        </button>
+                    </form>
                 @endif
-            @endif
+
+                @if(auth()->user()->role === 'designer' || auth()->user()->role === 'admin')
+                    @if($brief->latestDraft)
+                        <a href="{{ route('designer.detail', $brief->latestDraft) }}" class="px-3.5 py-1.5 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-500/40 text-xs font-semibold text-indigo-200 transition-colors">
+                            Buka di Review Dashboard (HITL)
+                        </a>
+                    @endif
+                @endif
+            </div>
         </div>
 
         <!-- Header Card -->

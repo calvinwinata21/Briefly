@@ -160,41 +160,82 @@
         </div>
     </header>
 
-    <!-- Session Flash Alerts -->
-    <div class="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 w-full">
-        @if (session('success'))
-            <div role="alert" class="session-flash-alert mb-4 flex items-center justify-between p-3.5 rounded-lg bg-emerald-950/70 border border-emerald-500/30 text-emerald-200 text-xs">
-                <div class="flex items-center gap-2.5">
-                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span>{{ session('success') }}</span>
+    <!-- Session Flash Alerts (Light & Dark Mode Adaptive) -->
+    @if (session('success') || session('warning') || session('error') || session('info'))
+        <div class="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 w-full">
+            @if (session('success'))
+                <div role="alert" class="session-flash-alert flash-success">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="flash-icon-badge">
+                            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <span class="font-medium">{{ session('success') }}</span>
+                    </div>
+                    <button type="button" class="flash-close-btn" aria-label="Tutup notifikasi">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
                 </div>
-            </div>
-        @endif
+            @endif
 
-        @if (session('warning'))
-            <div role="alert" class="session-flash-alert mb-4 flex items-center justify-between p-3.5 rounded-lg bg-amber-950/70 border border-amber-500/30 text-amber-200 text-xs">
-                <div class="flex items-center gap-2.5">
-                    <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                    </svg>
-                    <span>{{ session('warning') }}</span>
+            @if (session('warning'))
+                <div role="alert" class="session-flash-alert flash-warning">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="flash-icon-badge">
+                            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                        </div>
+                        <span class="font-medium">{{ session('warning') }}</span>
+                    </div>
+                    <button type="button" class="flash-close-btn" aria-label="Tutup notifikasi">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
                 </div>
-            </div>
-        @endif
+            @endif
 
-        @if (session('error'))
-            <div role="alert" class="session-flash-alert mb-4 flex items-center justify-between p-3.5 rounded-lg bg-rose-950/70 border border-rose-500/30 text-rose-200 text-xs">
-                <div class="flex items-center gap-2.5">
-                    <svg class="w-4 h-4 text-rose-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                    <span>{{ session('error') }}</span>
+            @if (session('error'))
+                <div role="alert" class="session-flash-alert flash-error">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="flash-icon-badge">
+                            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </div>
+                        <span class="font-medium">{{ session('error') }}</span>
+                    </div>
+                    <button type="button" class="flash-close-btn" aria-label="Tutup notifikasi">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
                 </div>
-            </div>
-        @endif
-    </div>
+            @endif
+
+            @if (session('info'))
+                <div role="alert" class="session-flash-alert flash-info">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="flash-icon-badge">
+                            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <span class="font-medium">{{ session('info') }}</span>
+                    </div>
+                    <button type="button" class="flash-close-btn" aria-label="Tutup notifikasi">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            @endif
+        </div>
+    @endif
 
     <!-- Main Page Content -->
     <main class="relative z-10 flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full">
@@ -202,10 +243,10 @@
     </main>
 
     <!-- Global Toast Container -->
-    <div id="toast-container" aria-live="polite"></div>
+    <div id="toast-container" role="region" aria-label="Notifikasi" aria-live="polite"></div>
 
     <!-- Footer (Clean, Truthful, Free of AI Hype) -->
-    <footer class="relative z-10 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F19] py-5 text-center text-xs text-slate-500">
+    <footer class="relative z-10 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F19] py-5 text-center text-xs text-slate-500 dark:text-slate-400 transition-colors">
         <div class="max-w-7xl mx-auto px-4">
             Briefly : Asisten Produksi Media dan Desain Kampus • Himpunan Mahasiswa
         </div>

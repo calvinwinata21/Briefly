@@ -12,12 +12,31 @@
                 </p>
             </div>
 
-            <a href="{{ route('requester.create') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#003366] hover:bg-[#002244] text-white text-xs font-semibold border border-amber-400/30 transition-all">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                </svg>
-                <span>Input Brief Baru</span>
-            </a>
+            <div class="flex items-center gap-2">
+                @if($briefs->isNotEmpty())
+                    <form action="{{ route('requester.destroyAll') }}" method="POST"
+                        data-confirm="Semua riwayat brief Anda beserta seluruh draf terkait akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan."
+                        data-confirm-title="Hapus Semua Riwayat Brief?"
+                        data-confirm-button="Ya, Hapus Semua"
+                        data-confirm-variant="danger">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-semibold transition-colors cursor-pointer" title="Hapus Semua Riwayat Brief">
+                            <svg class="w-4 h-4 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                            <span>Hapus Semua Riwayat</span>
+                        </button>
+                    </form>
+                @endif
+
+                <a href="{{ route('requester.create') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#003366] hover:bg-[#002244] text-white text-xs font-semibold border border-amber-400/30 transition-all">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    <span>Input Brief Baru</span>
+                </a>
+            </div>
         </div>
 
         <!-- Briefs Table Card -->
@@ -109,9 +128,29 @@
                                         {{ $brief->created_at->format('d M Y, H:i') }}
                                     </td>
                                     <td class="px-6 py-4 text-right">
-                                        <a href="{{ route('requester.show', $brief) }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition-colors">
-                                            <span>Detail</span>
-                                        </a>
+                                        <div class="flex items-center justify-end gap-2">
+                                            <a href="{{ route('requester.show', $brief) }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 transition-colors">
+                                                <span>Detail</span>
+                                            </a>
+
+                                            @if(auth()->user()->role === 'admin' || auth()->user()->role === 'designer' || auth()->id() === $brief->user_id)
+                                                <form action="{{ route('requester.destroy', $brief) }}" method="POST"
+                                                    data-confirm="Riwayat brief &quot;{{ $brief->event_title }}&quot; beserta semua draf terkait akan dihapus permanen."
+                                                    data-confirm-title="Hapus Riwayat Brief?"
+                                                    data-confirm-button="Ya, Hapus"
+                                                    data-confirm-variant="danger"
+                                                    class="inline">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-xs font-medium text-rose-400 border border-rose-500/20 hover:border-rose-500/40 transition-colors cursor-pointer" title="Hapus Riwayat Brief">
+                                                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                        </svg>
+                                                        <span>Hapus</span>
+                                                    </button>
+                                                </form>
+                                            @endif
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach

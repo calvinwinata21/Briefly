@@ -209,3 +209,576 @@ html:not(.dark) .modal-container,
 html.light .modal-container {
     background-color: rgba(15, 23, 42, 0.4);
 }
+
+/* ==========================================================================
+   Custom Native <dialog> Confirm Modal (Light & Dark Mode)
+   ========================================================================== */
+dialog:modal {
+    overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+#briefly-confirm-dialog {
+    padding: 0;
+    margin: auto;
+    border: none;
+    background: transparent;
+    max-width: 26rem;
+    width: calc(100% - 2rem);
+    color: inherit;
+    overflow: visible;
+}
+
+#briefly-confirm-dialog::backdrop {
+    background-color: rgba(2, 6, 23, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+html:not(.dark) #briefly-confirm-dialog::backdrop,
+html.light #briefly-confirm-dialog::backdrop {
+    background-color: rgba(15, 23, 42, 0.45);
+}
+
+#briefly-confirm-dialog[open] {
+    animation: confirmModalIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes confirmModalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.confirm-dialog-panel {
+    background-color: #111827;
+    border: 1px solid #1E293B;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+html:not(.dark) .confirm-dialog-panel,
+html.light .confirm-dialog-panel {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.18);
+}
+
+.confirm-dialog-icon-wrapper {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.confirm-icon-danger {
+    background-color: rgba(244, 63, 94, 0.12);
+    border: 1px solid rgba(244, 63, 94, 0.28);
+    color: #FB7185;
+}
+
+html:not(.dark) .confirm-icon-danger,
+html.light .confirm-icon-danger {
+    background-color: #FFE4E6;
+    border: 1px solid #FDA4AF;
+    color: #E11D48;
+}
+
+.confirm-icon-warning {
+    background-color: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    color: #FBBF24;
+}
+
+html:not(.dark) .confirm-icon-warning,
+html.light .confirm-icon-warning {
+    background-color: #FEF3C7;
+    border: 1px solid #FDE68A;
+    color: #D97706;
+}
+
+.confirm-icon-info {
+    background-color: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.28);
+    color: #818CF8;
+}
+
+html:not(.dark) .confirm-icon-info,
+html.light .confirm-icon-info {
+    background-color: #EEF2FF;
+    border: 1px solid #C7D2FE;
+    color: #4F46E5;
+}
+
+.confirm-dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.confirm-dialog-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #F8FAFC;
+    margin: 0;
+}
+
+html:not(.dark) .confirm-dialog-title,
+html.light .confirm-dialog-title {
+    color: #0F172A;
+}
+
+.confirm-dialog-message {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: #94A3B8;
+    margin: 0;
+}
+
+html:not(.dark) .confirm-dialog-message,
+html.light .confirm-dialog-message {
+    color: #475569;
+}
+
+.confirm-dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.625rem;
+    margin-top: 0.25rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid #1E293B;
+}
+
+html:not(.dark) .confirm-dialog-actions,
+html.light .confirm-dialog-actions {
+    border-top: 1px solid #E2E8F0;
+}
+
+.confirm-dialog-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.confirm-dialog-btn:active {
+    transform: scale(0.98);
+}
+
+.confirm-dialog-btn-cancel {
+    background-color: #1E293B;
+    border: 1px solid #334155;
+    color: #E2E8F0;
+}
+
+.confirm-dialog-btn-cancel:hover {
+    background-color: #334155;
+}
+
+html:not(.dark) .confirm-dialog-btn-cancel,
+html.light .confirm-dialog-btn-cancel {
+    background-color: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    color: #334155;
+}
+
+html:not(.dark) .confirm-dialog-btn-cancel:hover,
+html.light .confirm-dialog-btn-cancel:hover {
+    background-color: #E2E8F0;
+    color: #0F172A;
+}
+
+.confirm-btn-danger {
+    background-color: #E11D48;
+    border: 1px solid #BE123C;
+    color: #FFFFFF;
+}
+
+.confirm-btn-danger:hover {
+    background-color: #BE123C;
+}
+
+.confirm-btn-warning {
+    background-color: #D97706;
+    border: 1px solid #B45309;
+    color: #FFFFFF;
+}
+
+.confirm-btn-warning:hover {
+    background-color: #B45309;
+}
+
+.confirm-btn-info {
+    background-color: #003366;
+    border: 1px solid #002244;
+    color: #FFFFFF;
+}
+
+.confirm-btn-info:hover {
+    background-color: #002244;
+}
+
+/* ==========================================================================
+   Toast Notifications (Light & Dark Mode)
+   ========================================================================== */
+.toast-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    min-width: 19rem;
+    max-width: 24rem;
+    padding: 0.875rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid;
+    box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+html:not(.dark) .toast-card,
+html.light .toast-card {
+    box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.14);
+}
+
+.toast-card.toast-leaving {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+}
+
+.toast-icon-badge {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.toast-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.15rem;
+}
+
+.toast-body {
+    font-size: 0.75rem;
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+.toast-close {
+    padding: 0.25rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+    flex-shrink: 0;
+}
+
+.toast-close:hover {
+    opacity: 1;
+    background-color: rgba(148, 163, 184, 0.15);
+}
+
+/* Toast Variants: Dark Mode */
+.toast-success {
+    background-color: #06281E;
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #ECFDF5;
+}
+.toast-success .toast-icon-badge {
+    background-color: rgba(16, 185, 129, 0.18);
+    color: #34D399;
+}
+.toast-success .toast-title { color: #6EE7B7; }
+.toast-success .toast-body { color: #D1FAE5; }
+
+.toast-warning {
+    background-color: #2B1D05;
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #FFFBEB;
+}
+.toast-warning .toast-icon-badge {
+    background-color: rgba(245, 158, 11, 0.18);
+    color: #FBBF24;
+}
+.toast-warning .toast-title { color: #FCD34D; }
+.toast-warning .toast-body { color: #FEF3C7; }
+
+.toast-error {
+    background-color: #2D0A16;
+    border-color: rgba(244, 63, 94, 0.35);
+    color: #FFF1F2;
+}
+.toast-error .toast-icon-badge {
+    background-color: rgba(244, 63, 94, 0.18);
+    color: #FB7185;
+}
+.toast-error .toast-title { color: #FDA4AF; }
+.toast-error .toast-body { color: #FFE4E6; }
+
+.toast-info {
+    background-color: #0F172A;
+    border-color: rgba(56, 189, 248, 0.3);
+    color: #F8FAFC;
+}
+.toast-info .toast-icon-badge {
+    background-color: rgba(56, 189, 248, 0.16);
+    color: #38BDF8;
+}
+.toast-info .toast-title { color: #7DD3FC; }
+.toast-info .toast-body { color: #E2E8F0; }
+
+/* Toast Variants: Light Mode */
+html:not(.dark) .toast-success,
+html.light .toast-success {
+    background-color: #F0FDF4;
+    border-color: #86EFAC;
+    color: #14532D;
+}
+html:not(.dark) .toast-success .toast-icon-badge,
+html.light .toast-success .toast-icon-badge {
+    background-color: #DCFCE7;
+    color: #16A34A;
+}
+html:not(.dark) .toast-success .toast-title,
+html.light .toast-success .toast-title { color: #166534; }
+html:not(.dark) .toast-success .toast-body,
+html.light .toast-success .toast-body { color: #15803D; }
+
+html:not(.dark) .toast-warning,
+html.light .toast-warning {
+    background-color: #FFFBEB;
+    border-color: #FDE68A;
+    color: #78350F;
+}
+html:not(.dark) .toast-warning .toast-icon-badge,
+html.light .toast-warning .toast-icon-badge {
+    background-color: #FEF3C7;
+    color: #D97706;
+}
+html:not(.dark) .toast-warning .toast-title,
+html.light .toast-warning .toast-title { color: #92400E; }
+html:not(.dark) .toast-warning .toast-body,
+html.light .toast-warning .toast-body { color: #B45309; }
+
+html:not(.dark) .toast-error,
+html.light .toast-error {
+    background-color: #FFF1F2;
+    border-color: #FDA4AF;
+    color: #881337;
+}
+html:not(.dark) .toast-error .toast-icon-badge,
+html.light .toast-error .toast-icon-badge {
+    background-color: #FFE4E6;
+    color: #E11D48;
+}
+html:not(.dark) .toast-error .toast-title,
+html.light .toast-error .toast-title { color: #9F1239; }
+html:not(.dark) .toast-error .toast-body,
+html.light .toast-error .toast-body { color: #BE123C; }
+
+html:not(.dark) .toast-info,
+html.light .toast-info {
+    background-color: #FFFFFF;
+    border-color: #BAE6FD;
+    color: #0C4A6E;
+}
+html:not(.dark) .toast-info .toast-icon-badge,
+html.light .toast-info .toast-icon-badge {
+    background-color: #E0F2FE;
+    color: #0284C7;
+}
+html:not(.dark) .toast-info .toast-title,
+html.light .toast-info .toast-title { color: #075985; }
+html:not(.dark) .toast-info .toast-body,
+html.light .toast-info .toast-body { color: #0369A1; }
+
+/* ==========================================================================
+   Session Flash Alert Banners (Light & Dark Mode)
+   ========================================================================== */
+.session-flash-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.2);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    animation: flashSlideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+html:not(.dark) .session-flash-alert,
+html.light .session-flash-alert {
+    box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+}
+
+.session-flash-alert.flash-leaving {
+    opacity: 0;
+    transform: translateY(-4px);
+}
+
+@keyframes flashSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.flash-icon-badge {
+    width: 1.625rem;
+    height: 1.625rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.flash-close-btn {
+    padding: 0.25rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+    flex-shrink: 0;
+}
+
+.flash-close-btn:hover {
+    opacity: 1;
+    background-color: rgba(148, 163, 184, 0.15);
+}
+
+/* Flash Variants: Dark Mode */
+.flash-success {
+    background-color: rgba(6, 78, 59, 0.45);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #A7F3D0;
+}
+.flash-success .flash-icon-badge {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: #34D399;
+}
+
+.flash-warning {
+    background-color: rgba(120, 53, 15, 0.45);
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #FDE68A;
+}
+.flash-warning .flash-icon-badge {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: #FBBF24;
+}
+
+.flash-error {
+    background-color: rgba(136, 19, 55, 0.45);
+    border-color: rgba(244, 63, 94, 0.35);
+    color: #FECDD3;
+}
+.flash-error .flash-icon-badge {
+    background-color: rgba(244, 63, 94, 0.2);
+    color: #FB7185;
+}
+
+.flash-info {
+    background-color: rgba(12, 74, 110, 0.45);
+    border-color: rgba(56, 189, 248, 0.35);
+    color: #BAE6FD;
+}
+.flash-info .flash-icon-badge {
+    background-color: rgba(56, 189, 248, 0.2);
+    color: #38BDF8;
+}
+
+/* Flash Variants: Light Mode */
+html:not(.dark) .flash-success,
+html.light .flash-success {
+    background-color: #F0FDF4;
+    border-color: #86EFAC;
+    color: #166534;
+}
+html:not(.dark) .flash-success .flash-icon-badge,
+html.light .flash-success .flash-icon-badge {
+    background-color: #DCFCE7;
+    color: #16A34A;
+}
+
+html:not(.dark) .flash-warning,
+html.light .flash-warning {
+    background-color: #FFFBEB;
+    border-color: #FDE68A;
+    color: #92400E;
+}
+html:not(.dark) .flash-warning .flash-icon-badge,
+html.light .flash-warning .flash-icon-badge {
+    background-color: #FEF3C7;
+    color: #D97706;
+}
+
+html:not(.dark) .flash-error,
+html.light .flash-error {
+    background-color: #FFF1F2;
+    border-color: #FDA4AF;
+    color: #9F1239;
+}
+html:not(.dark) .flash-error .flash-icon-badge,
+html.light .flash-error .flash-icon-badge {
+    background-color: #FFE4E6;
+    color: #E11D48;
+}
+
+html:not(.dark) .flash-info,
+html.light .flash-info {
+    background-color: #F0F9FF;
+    border-color: #BAE6FD;
+    color: #075985;
+}
+html:not(.dark) .flash-info .flash-icon-badge,
+html.light .flash-info .flash-icon-badge {
+    background-color: #E0F2FE;
+    color: #0284C7;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    #briefly-confirm-dialog[open],
+    .toast-message,
+    .session-flash-alert {
+        animation: none !important;
+        transition: none !important;
+    }
+}

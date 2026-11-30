@@ -180,4 +180,160 @@ class MediaProductionSystemTest extends TestCase
         $responseSettings = $this->actingAs($admin)->get(route('admin.settings'));
         $responseSettings->assertStatus(200);
     }
+
+    public function test_requester_can_delete_own_brief_history(): void
+    {
+        $panitia = User::where('role', 'requester')->first();
+
+        $brief = Brief::create([
+            'user_id' => $panitia->id,
+            'event_title' => 'Brief to be deleted by requester',
+            'raw_brief_text' => 'Brief content to be deleted',
+            'status' => 'completed',
+        ]);
+
+        MediaDraft::create([
+            'brief_id' => $brief->id,
+            'ai_output_json' => ['job_id' => 'JOB-DEL-REQ'],
+            'approval_status' => 'PENDING_REVIEW',
+        ]);
+
+        $response = $this->actingAs($panitia)->delete(route('requester.destroy', $brief));
+
+        $response->assertRedirect(route('requester.history'));
+        $response->assertSessionHas('success');
+        $this->assertDatabaseMissing('briefs', ['id' => $brief->id]);
+        $this->assertDatabaseMissing('media_drafts', ['brief_id' => $brief->id]);
+    }
+
+    public function test_requester_cannot_delete_other_user_brief(): void
+    {
+        $panitia = User::where('role', 'requester')->first();
+        $otherUser = User::factory()->create(['role' => 'requester']);
+
+        $brief = Brief::create([
+            'user_id' => $otherUser->id,
+            'event_title' => 'Other user brief',
+            'raw_brief_text' => 'Other content',
+            'status' => 'completed',
+        ]);
+
+        $response = $this->actingAs($panitia)->delete(route('requester.destroy', $brief));
+
+        $response->assertStatus(403);
+        $this->assertDatabaseHas('briefs', ['id' => $brief->id]);
+    }
+
+    public function test_designer_can_delete_draft_history(): void
+    {
+        $designer = User::where('role', 'designer')->first();
+        $panitia = User::where('role', 'requester')->first();
+
+        $brief = Brief::create([
+            'user_id' => $panitia->id,
+            'event_title' => 'Brief to be deleted by designer',
+            'raw_brief_text' => 'Brief content',
+            'status' => 'completed',
+        ]);
+
+        $draft = MediaDraft::create([
+            'brief_id' => $brief->id,
+            'ai_output_json' => ['job_id' => 'JOB-DEL-DES'],
+            'approval_status' => 'PENDING_REVIEW',
+        ]);
+
+        $response = $this->actingAs($designer)->delete(route('designer.destroy', $draft));
+
+        $response->assertRedirect(route('designer.dashboard'));
+        $response->assertSessionHas('success');
+        $this->assertDatabaseMissing('briefs', ['id' => $brief->id]);
+        $this->assertDatabaseMissing('media_drafts', ['id' => $draft->id]);
+    }
+
+    public function test_admin_can_delete_any_history(): void
+    {
+        $admin = User::where('role', 'admin')->first();
+        $panitia = User::where('role', 'requester')->first();
+
+        $brief = Brief::create([
+            'user_id' => $panitia->id,
+            'event_title' => 'Brief to be deleted by admin',
+            'raw_brief_text' => 'Brief content',
+            'status' => 'completed',
+        ]);
+
+        $draft = MediaDraft::create([
+            'brief_id' => $brief->id,
+            'ai_output_json' => ['job_id' => 'JOB-DEL-ADM'],
+            'approval_status' => 'APPROVED',
+        ]);
+
+        // Admin can delete via requester.destroy
+        $response = $this->actingAs($admin)->delete(route('requester.destroy', $brief));
+
+        $response->assertRedirect(route('requester.history'));
+        $this->assertDatabaseMissing('briefs', ['id' => $brief->id]);
+        $this->assertDatabaseMissing('media_drafts', ['id' => $draft->id]);
+    }
+
+    public function test_requester_can_clear_all_own_brief_history(): void
+    {
+        $panitia = User::where('role', 'requester')->first();
+        $otherUser = User::factory()->create(['role' => 'requester']);
+
+        $brief1 = Brief::create([
+            'user_id' => $panitia->id,
+            'event_title' => 'Panitia Brief 1',
+            'raw_brief_text' => 'Content 1',
+            'status' => 'completed',
+        ]);
+
+        $brief2 = Brief::create([
+            'user_id' => $panitia->id,
+            'event_title' => 'Panitia Brief 2',
+            'raw_brief_text' => 'Content 2',
+            'status' => 'completed',
+        ]);
+
+        $otherBrief = Brief::create([
+            'user_id' => $otherUser->id,
+            'event_title' => 'Other User Brief',
+            'raw_brief_text' => 'Other Content',
+            'status' => 'completed',
+        ]);
+
+        $response = $this->actingAs($panitia)->delete(route('requester.destroyAll'));
+
+        $response->assertRedirect(route('requester.history'));
+        $response->assertSessionHas('success');
+        $this->assertDatabaseMissing('briefs', ['id' => $brief1->id]);
+        $this->assertDatabaseMissing('briefs', ['id' => $brief2->id]);
+        $this->assertDatabaseHas('briefs', ['id' => $otherBrief->id]);
+    }
+
+    public function test_designer_can_clear_all_draft_and_brief_history(): void
+    {
+        $designer = User::where('role', 'designer')->first();
+        $panitia = User::where('role', 'requester')->first();
+
+        $brief = Brief::create([
+            'user_id' => $panitia->id,
+            'event_title' => 'Brief to be cleared',
+            'raw_brief_text' => 'Content',
+            'status' => 'completed',
+        ]);
+
+        MediaDraft::create([
+            'brief_id' => $brief->id,
+            'ai_output_json' => ['job_id' => 'JOB-CLEAR-ALL'],
+            'approval_status' => 'PENDING_REVIEW',
+        ]);
+
+        $response = $this->actingAs($designer)->delete(route('designer.destroyAll'));
+
+        $response->assertRedirect(route('designer.dashboard'));
+        $response->assertSessionHas('success');
+        $this->assertDatabaseCount('briefs', 0);
+        $this->assertDatabaseCount('media_drafts', 0);
+    }
 }
