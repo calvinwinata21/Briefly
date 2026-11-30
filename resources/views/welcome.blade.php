@@ -106,7 +106,7 @@
             <!-- Main Headline -->
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] hero-headline-gradient">
                 Produksi Konten Kampus<br>
-                Cepat, Konsisten, Terstruktur
+                Cepat dan Terstruktur
             </h1>
 
             <!-- System Description -->
