@@ -44,8 +44,13 @@
                 <div>
                     <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">ID Pengajuan #{{ $brief->id }}</span>
                     <h1 class="text-xl sm:text-2xl font-bold text-white mt-0.5">{{ $brief->event_title }}</h1>
-                    <div class="text-xs text-slate-400 mt-1 flex items-center gap-3">
-                        <span>Diajukan oleh: <strong class="text-slate-300">{{ $brief->user->name ?? 'Panitia' }}</strong></span>
+                    <div class="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-2 sm:gap-3">
+                        <span>Diajukan oleh: <strong class="text-slate-300">{{ $brief->user->name ?? 'Requester' }}</strong></span>
+                        @if($brief->division)
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                                Divisi {{ $brief->division }}
+                            </span>
+                        @endif
                         <span>•</span>
                         <span>{{ $brief->created_at->format('d M Y, H:i WIB') }}</span>
                     </div>
@@ -118,7 +123,7 @@
                                 <h3 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
                                     <span class="text-emerald-400">✓</span> Paket Publikasi Siap Sebar (Multi-Channel)
                                 </h3>
-                                <p class="text-[11px] text-slate-400 mt-0.5">Salin teks resmi yang sudah disetujui untuk disebarkan ke kanal sosial media panitia.</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">Salin teks resmi yang sudah disetujui untuk disebarkan ke kanal sosial media divisi.</p>
                             </div>
                         </div>
 

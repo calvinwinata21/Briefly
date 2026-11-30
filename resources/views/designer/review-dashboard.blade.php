@@ -127,6 +127,11 @@
                                             v{{ $draft->brief->mediaDrafts()->count() }}
                                         </span>
                                     @endif
+                                    @if($draft->brief->division)
+                                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-semibold" title="Divisi Pengaju">
+                                            {{ $draft->brief->division }}
+                                        </span>
+                                    @endif
                                 </div>
 
                                 <div class="flex items-center gap-1.5">

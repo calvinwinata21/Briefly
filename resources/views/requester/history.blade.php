@@ -60,6 +60,7 @@
                         <thead class="bg-slate-900/80 text-[11px] uppercase tracking-wider text-slate-400 border-b border-white/5">
                             <tr>
                                 <th class="px-6 py-4 font-semibold">Judul Kegiatan</th>
+                                <th class="px-6 py-4 font-semibold">Divisi</th>
                                 <th class="px-6 py-4 font-semibold">Status AI Pipeline</th>
                                 <th class="px-6 py-4 font-semibold">Status Approval (HITL)</th>
                                 <th class="px-6 py-4 font-semibold">Waktu Pengajuan</th>
@@ -77,6 +78,15 @@
                                         <div class="text-xs text-slate-400 line-clamp-1 max-w-xs mt-0.5">
                                             {{ Str::limit($brief->raw_brief_text, 70) }}
                                         </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        @if($brief->division)
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                                                {{ $brief->division }}
+                                            </span>
+                                        @else
+                                            <span class="text-xs text-slate-500">-</span>
+                                        @endif
                                     </td>
                                     <td class="px-6 py-4">
                                         @if($brief->status === 'completed')

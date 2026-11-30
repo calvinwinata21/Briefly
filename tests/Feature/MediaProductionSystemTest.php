@@ -336,4 +336,31 @@ class MediaProductionSystemTest extends TestCase
         $this->assertDatabaseCount('briefs', 0);
         $this->assertDatabaseCount('media_drafts', 0);
     }
+
+    public function test_all_five_requester_divisions_are_seeded_and_can_switch_role_and_submit_brief(): void
+    {
+        foreach (User::REQUESTER_DIVISIONS as $division) {
+            $user = User::where('role', 'requester')->where('division', $division)->first();
+            $this->assertNotNull($user, "User for division {$division} should be seeded.");
+            $this->assertEquals(strtolower($division).'@himpunan.or.id', $user->email);
+
+            $switchResponse = $this->post(route('switch.role'), [
+                'role' => "requester:{$division}",
+            ]);
+            $switchResponse->assertRedirect(route('requester.create'));
+            $this->assertAuthenticatedAs($user);
+
+            $briefResponse = $this->actingAs($user)->post(route('requester.store'), [
+                'event_title' => "Kegiatan Divisi {$division}",
+                'raw_brief_text' => "Acara: Kegiatan Divisi {$division}\nTanggal: 25 Desember 2026\nNarahubung: 0812-0000-0001",
+            ]);
+            $briefResponse->assertRedirect(route('requester.history'));
+
+            $this->assertDatabaseHas('briefs', [
+                'user_id' => $user->id,
+                'event_title' => "Kegiatan Divisi {$division}",
+                'division' => $division,
+            ]);
+        }
+    }
 }

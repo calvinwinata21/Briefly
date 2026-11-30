@@ -50,16 +50,31 @@ class AuthController extends Controller
      */
     public function switchRole(Request $request): RedirectResponse
     {
-        $role = $request->input('role');
+        $rawRole = (string) $request->input('role', '');
+        $division = $request->input('division');
+
+        if (str_contains($rawRole, ':')) {
+            [$role, $division] = explode(':', $rawRole, 2);
+        } else {
+            $role = $rawRole;
+        }
+
         $validRoles = ['admin', 'designer', 'requester'];
 
         if (in_array($role, $validRoles, true)) {
-            $user = User::where('role', $role)->first();
+            $query = User::where('role', $role);
+            if ($role === 'requester' && is_string($division) && in_array($division, User::REQUESTER_DIVISIONS, true)) {
+                $query->where('division', $division);
+            }
+
+            $user = $query->first() ?? User::where('role', $role)->first();
             if ($user) {
                 Auth::login($user);
                 $request->session()->regenerate();
 
-                return $this->redirectBasedOnRole($user)->with('success', "Beralih peran menjadi: {$user->name} ({$user->role})");
+                $roleLabel = $user->division ? "{$user->role} - {$user->division}" : $user->role;
+
+                return $this->redirectBasedOnRole($user)->with('success', "Beralih peran menjadi: {$user->name} ({$roleLabel})");
             }
         }
 

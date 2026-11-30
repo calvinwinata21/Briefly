@@ -52,13 +52,13 @@
                 <div class="rbac-card-requester p-4 rounded-xl bg-slate-900/80 border border-emerald-500/30 space-y-2">
                     <div class="flex items-center justify-between">
                         <span class="font-bold text-emerald-300">Requester</span>
-                        <span class="text-[10px] bg-emerald-400/20 text-emerald-300 px-2 py-0.5 rounded font-mono">Panitia / Member</span>
+                        <span class="text-[10px] bg-emerald-400/20 text-emerald-300 px-2 py-0.5 rounded font-mono">5 Divisi</span>
                     </div>
                     <ul class="text-slate-300 space-y-1.5 list-disc list-inside text-[11px]">
+                        <li>Mencakup divisi: Acara, Danus, Sponsor, Kestari, Perkamjin</li>
                         <li>Memasukkan brief mentah acara via form input</li>
-                        <li>Memantau status pemrosesan draf</li>
+                        <li>Memantau status pemrosesan draf divisi</li>
                         <li>Menerima feedback catatan jika perlu revisi</li>
-                        <li>Tidak memiliki akses langsung ke RAG / Prompt</li>
                     </ul>
                 </div>
             </div>
@@ -73,6 +73,7 @@
                             <th class="px-6 py-4 font-semibold">Nama Lengkap</th>
                             <th class="px-6 py-4 font-semibold">Email</th>
                             <th class="px-6 py-4 font-semibold">Peran (Role)</th>
+                            <th class="px-6 py-4 font-semibold">Divisi</th>
                             <th class="px-6 py-4 font-semibold">Terdaftar Sejak</th>
                             <th class="px-6 py-4 font-semibold text-right">Tingkat Akses</th>
                         </tr>
@@ -99,6 +100,15 @@
                                         <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
                                             Requester
                                         </span>
+                                    @endif
+                                </td>
+                                <td class="px-6 py-4 text-xs">
+                                    @if($user->division)
+                                        <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-medium">
+                                            {{ $user->division }}
+                                        </span>
+                                    @else
+                                        <span class="text-slate-500">-</span>
                                     @endif
                                 </td>
                                 <td class="px-6 py-4 text-xs text-slate-400">

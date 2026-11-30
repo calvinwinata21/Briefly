@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Models\User;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreBriefRequest extends FormRequest
 {
@@ -26,6 +28,7 @@ class StoreBriefRequest extends FormRequest
             'event_title' => ['required', 'string', 'max:255'],
             'raw_brief_text' => ['required', 'string', 'min:10'],
             'tone' => ['nullable', 'string', 'in:casual_energetic,formal_academic,persuasive_urgent'],
+            'division' => ['nullable', 'string', Rule::in(User::REQUESTER_DIVISIONS)],
         ];
     }
 

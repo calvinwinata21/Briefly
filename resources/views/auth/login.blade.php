@@ -79,14 +79,19 @@
                         </button>
                     </form>
 
-                    <form method="POST" action="{{ route('switch.role') }}">
-                        @csrf
-                        <input type="hidden" name="role" value="requester">
-                        <button type="submit" class="w-full flex items-center justify-between px-3.5 py-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/25 text-emerald-200 text-xs transition-colors cursor-pointer">
-                            <span class="font-medium">Panitia Acara (Requester)</span>
-                            <span class="text-[10px] text-emerald-400/80">panitia@himpunan.or.id</span>
-                        </button>
-                    </form>
+                    <div class="space-y-1.5">
+                        <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider text-center mt-2 mb-1">Requester — Pilih Divisi</div>
+                        @foreach(\App\Models\User::REQUESTER_DIVISIONS as $div)
+                            <form method="POST" action="{{ route('switch.role') }}">
+                                @csrf
+                                <input type="hidden" name="role" value="requester:{{ $div }}">
+                                <button type="submit" class="w-full flex items-center justify-between px-3.5 py-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/25 text-emerald-200 text-xs transition-colors cursor-pointer">
+                                    <span class="font-medium">Divisi {{ $div }}</span>
+                                    <span class="text-[10px] text-emerald-400/80">{{ strtolower($div) }}@himpunan.or.id</span>
+                                </button>
+                            </form>
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </div>

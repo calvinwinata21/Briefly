@@ -50,6 +50,12 @@
                         </span>
                     @endif
 
+                    @if($draft->brief->division)
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                            Divisi {{ $draft->brief->division }}
+                        </span>
+                    @endif
+
                     @if($draft->brief->tone)
                         @php
                             $toneNames = [
@@ -679,7 +685,7 @@
                 </div>
                 <div>
                     <h3 class="text-base font-bold text-white">Tolak Draf & Minta Revisi</h3>
-                    <p class="text-xs text-slate-400">Panitia (Requester) akan menerima umpan balik untuk memperbaiki brief.</p>
+                    <p class="text-xs text-slate-400">Divisi pengaju (Requester) akan menerima umpan balik untuk memperbaiki brief.</p>
                 </div>
             </div>
 

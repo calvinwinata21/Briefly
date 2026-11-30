@@ -31,13 +31,27 @@ class UserSeeder extends Seeder
             ]
         );
 
-        User::updateOrCreate(
-            ['email' => 'panitia@himpunan.or.id'],
-            [
-                'name' => 'Panitia Acara',
-                'password' => Hash::make('password123'),
+        $legacyRequester = User::where('email', 'panitia@himpunan.or.id')->first();
+        if ($legacyRequester && ! User::where('email', 'acara@himpunan.or.id')->exists()) {
+            $legacyRequester->update([
+                'email' => 'acara@himpunan.or.id',
+                'name' => 'Divisi Acara',
                 'role' => 'requester',
-            ]
-        );
+                'division' => 'Acara',
+            ]);
+        }
+
+        foreach (User::REQUESTER_DIVISIONS as $division) {
+            $slug = strtolower($division);
+            User::updateOrCreate(
+                ['email' => "{$slug}@himpunan.or.id"],
+                [
+                    'name' => "Divisi {$division}",
+                    'password' => Hash::make('password123'),
+                    'role' => 'requester',
+                    'division' => $division,
+                ]
+            );
+        }
     }
 }

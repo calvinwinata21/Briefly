@@ -20,7 +20,7 @@ class ParseBriefAction
         - event_date: string (e.g. '28 Oktober 2026' or detected date)
         - target_audience: string
         - key_highlights: array of strings
-        - contact_person: string (name & phone/IG or 'Panitia')";
+        - contact_person: string (name & phone/IG or 'Pengaju')";
 
         $userPrompt = "Title: {$eventTitle}\nRaw Brief:\n{$rawBrief}";
 

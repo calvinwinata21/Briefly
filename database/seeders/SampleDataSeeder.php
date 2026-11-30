@@ -11,16 +11,17 @@ class SampleDataSeeder extends Seeder
 {
     public function run(): void
     {
-        $panitia = User::where('role', 'requester')->first();
+        $requester = User::where('role', 'requester')->first();
         $designer = User::where('role', 'designer')->first();
 
-        if (! $panitia) {
+        if (! $requester) {
             return;
         }
 
         // 1. Pending Review Draft (Seminar)
         $brief1 = Brief::create([
-            'user_id' => $panitia->id,
+            'user_id' => $requester->id,
+            'division' => $requester->division ?? 'Acara',
             'event_title' => 'National Tech Seminar: Future of Agentic AI 2026',
             'raw_brief_text' => "Acara: National Tech Seminar 2026\nTanggal: 28 November 2026\nWaktu: 09.00 - 15.00 WIB\nLokasi: Auditorium Utama Kampus & Zoom Webinar\nTarget Peserta: Mahasiswa Teknik Informatika & Penggiat Teknologi\n\nPoin Penting:\n- Eksplorasi Autonomous Agentic AI & Model Reasoning terkini\n- Keynote speaker praktisi AI Engineering unicorn nasional\n- Live hands-on demo pembuatan sistem RAG terintegrasi\n- Free E-Certificate (SKP) dan Goodie Bag eksklusif\n\nNarahubung: WhatsApp 0812-9876-5432 (Kak Sarah)",
             'status' => 'completed',
@@ -114,7 +115,8 @@ class SampleDataSeeder extends Seeder
 
         // 2. Approved Draft (Hackathon)
         $brief2 = Brief::create([
-            'user_id' => $panitia->id,
+            'user_id' => $requester->id,
+            'division' => 'Sponsor',
             'event_title' => 'Campus Hackathon 2026: Code for Impact',
             'raw_brief_text' => "Event: Campus Hackathon & Competition 2026\nTanggal: 15-16 Desember 2026\nTempat: Lab Riset Multimedia Kampus\nTotal Hadiah: Rp 25.000.000\nNarahubung: 0857-1122-3344 (Budi Satria)",
             'status' => 'completed',

@@ -14,6 +14,7 @@ class Brief extends Model
 
     protected $fillable = [
         'user_id',
+        'division',
         'event_title',
         'raw_brief_text',
         'tone',

@@ -87,7 +87,7 @@
                         <div class="relative">
                             <button id="quick-role-trigger" type="button" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors">
                                 <span class="w-2 h-2 rounded-full {{ auth()->user()->role === 'admin' ? 'bg-amber-400' : (auth()->user()->role === 'designer' ? 'bg-indigo-400' : 'bg-emerald-400') }}"></span>
-                                <span>Peran: <strong class="capitalize font-semibold">{{ auth()->user()->role }}</strong></span>
+                                <span>Peran: <strong class="capitalize font-semibold">{{ auth()->user()->role }}</strong>@if(auth()->user()->division) <span class="text-emerald-400 font-semibold">({{ auth()->user()->division }})</span>@endif</span>
                                 <svg class="w-3.5 h-3.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                                 </svg>
@@ -121,15 +121,19 @@
                                         @endif
                                     </button>
 
-                                    <button type="submit" name="role" value="requester" class="role-menu-item w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between transition-colors cursor-pointer {{ auth()->user()->role === 'requester' ? 'role-item-active-requester' : 'role-item-idle' }}">
-                                        <div>
-                                            <div class="font-medium">Panitia Acara (Requester)</div>
-                                            <div class="text-[10px] opacity-75">panitia@himpunan.or.id</div>
-                                        </div>
-                                        @if(auth()->user()->role === 'requester')
-                                            <span class="role-badge text-[10px] px-1.5 py-0.5 rounded font-semibold">Aktif</span>
-                                        @endif
-                                    </button>
+                                    <div class="border-t border-slate-700/60 my-1"></div>
+                                    <div class="px-3 py-1 text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Requester — Divisi</div>
+                                    @foreach(\App\Models\User::REQUESTER_DIVISIONS as $div)
+                                        <button type="submit" name="role" value="requester:{{ $div }}" class="role-menu-item w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between transition-colors cursor-pointer {{ auth()->user()->role === 'requester' && auth()->user()->division === $div ? 'role-item-active-requester' : 'role-item-idle' }}">
+                                            <div>
+                                                <div class="font-medium">Divisi {{ $div }}</div>
+                                                <div class="text-[10px] opacity-75">{{ strtolower($div) }}@himpunan.or.id</div>
+                                            </div>
+                                            @if(auth()->user()->role === 'requester' && auth()->user()->division === $div)
+                                                <span class="role-badge text-[10px] px-1.5 py-0.5 rounded font-semibold">Aktif</span>
+                                            @endif
+                                        </button>
+                                    @endforeach
                                 </form>
                             </div>
                         </div>

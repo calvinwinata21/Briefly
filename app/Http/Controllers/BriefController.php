@@ -25,8 +25,12 @@ class BriefController extends Controller
      */
     public function store(StoreBriefRequest $request, AiAgentOrchestrator $orchestrator): RedirectResponse
     {
+        $user = Auth::user();
+        $division = $request->input('division') ?: ($user?->division ?: 'Acara');
+
         $brief = Brief::create([
-            'user_id' => Auth::id() ?? 3,
+            'user_id' => $user?->id ?? 3,
+            'division' => $division,
             'event_title' => $request->input('event_title'),
             'raw_brief_text' => $request->input('raw_brief_text'),
             'tone' => $request->input('tone', 'casual_energetic'),

@@ -16,7 +16,7 @@
                     @if(isset($reviseBrief))
                         Perbarui informasi brief berdasarkan catatan Lead Designer agar Agen AI dapat menghasilkan draf baru yang sesuai standar.
                     @else
-                        Kirimkan teks mentah kegiatan kepanitiaan Anda. Agen AI akan mereferensikan Brand Guideline kampus dan membuat draft visual serta caption multi-channel.
+                        Kirimkan teks mentah kegiatan divisi Anda. Agen AI akan mereferensikan Brand Guideline kampus dan membuat draft visual serta caption multi-channel.
                     @endif
                 </p>
             </div>
@@ -38,7 +38,7 @@
                     <span>Catatan Review dari Desainer / Sistem:</span>
                 </div>
                 <p class="pl-6 text-slate-200 leading-relaxed font-mono">
-                    {{ $reviseBrief->latestDraft?->designer_feedback ?? 'Mohon lengkapi nama acara eksplisit, tanggal kegiatan, dan kontak narahubung panitia.' }}
+                    {{ $reviseBrief->latestDraft?->designer_feedback ?? 'Mohon lengkapi nama acara eksplisit, tanggal kegiatan, dan kontak narahubung divisi.' }}
                 </p>
             </div>
         @else
@@ -74,17 +74,37 @@
         <form id="brief-form" method="POST" action="{{ isset($reviseBrief) ? route('requester.revise.post', $reviseBrief) : route('requester.store') }}" class="surface-card rounded-xl p-6 sm:p-8 space-y-5">
             @csrf
 
-            <!-- Event Title -->
-            <div>
-                <label for="event_title" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-                    Judul Acara / Topik Konten <span class="text-rose-400">*</span>
-                </label>
-                <input type="text" id="event_title" name="event_title" value="{{ old('event_title', $reviseBrief->event_title ?? '') }}" required
-                    class="w-full px-4 py-2.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm transition-all"
-                    placeholder="contoh: National Tech Seminar: Future of Agentic AI 2026">
-                @error('event_title')
-                    <p class="text-rose-400 text-xs mt-1.5">{{ $message }}</p>
-                @enderror
+            <!-- Event Title & Division -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-2">
+                    <label for="event_title" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                        Judul Acara / Topik Konten <span class="text-rose-400">*</span>
+                    </label>
+                    <input type="text" id="event_title" name="event_title" value="{{ old('event_title', $reviseBrief->event_title ?? '') }}" required
+                        class="w-full px-4 py-2.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm transition-all"
+                        placeholder="contoh: National Tech Seminar: Future of Agentic AI 2026">
+                    @error('event_title')
+                        <p class="text-rose-400 text-xs mt-1.5">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="division" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                        Divisi Pengaju <span class="text-rose-400">*</span>
+                    </label>
+                    @php
+                        $selectedDivision = old('division', $reviseBrief->division ?? auth()->user()->division ?? 'Acara');
+                    @endphp
+                    <select id="division" name="division" required
+                        class="w-full px-4 py-2.5 rounded-lg bg-slate-900/90 border border-slate-700/80 text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm transition-all">
+                        @foreach(\App\Models\User::REQUESTER_DIVISIONS as $div)
+                            <option value="{{ $div }}" {{ $selectedDivision === $div ? 'selected' : '' }}>Divisi {{ $div }}</option>
+                        @endforeach
+                    </select>
+                    @error('division')
+                        <p class="text-rose-400 text-xs mt-1.5">{{ $message }}</p>
+                    @enderror
+                </div>
             </div>
 
             <!-- Tone of Voice Selector -->
@@ -129,7 +149,7 @@
                     <span id="char-count" class="text-xs text-slate-500">0 karakter</span>
                 </div>
                 <p class="text-[11px] text-slate-400 mb-2">
-                    Tuliskan bebas: tanggal kegiatan, deskripsi, pembicara, fasilitas, link pendaftaran, atau kontak panitia. AI akan merapikannya secara otomatis.
+                    Tuliskan bebas: tanggal kegiatan, deskripsi, pembicara, fasilitas, link pendaftaran, atau kontak narahubung. AI akan merapikannya secara otomatis.
                 </p>
                 <textarea id="raw_brief_text" name="raw_brief_text" rows="10" required
                     class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm leading-relaxed transition-all font-mono"

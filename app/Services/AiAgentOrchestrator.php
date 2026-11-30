@@ -252,7 +252,7 @@ Relevant SOP Chunks:
             ],
         };
 
-        $hashtags = ! empty($branding['hashtag_rules']) ? $branding['hashtag_rules'] : ['#EventKampus2026', '#InformatikaJaya', '#MediaProduction', '#Kepanitiaan'];
+        $hashtags = ! empty($branding['hashtag_rules']) ? $branding['hashtag_rules'] : ['#EventKampus2026', '#InformatikaJaya', '#MediaProduction', '#HimpunanMahasiswa'];
 
         return [
             'job_id' => 'JOB-'.strtoupper(Str::random(8)),
@@ -327,7 +327,7 @@ Relevant SOP Chunks:
         $name = $entities['event_name'];
         $date = $entities['event_date'];
         $target = $entities['target_audience'] ?: 'Mahasiswa & Civitas Kampus';
-        $cp = $entities['contact_person'] ?: 'Panitia Acara';
+        $cp = $entities['contact_person'] ?: 'Tim Pengaju';
         $highlights = $entities['key_highlights'];
 
         $greeting = match ($tone) {
