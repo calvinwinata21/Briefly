@@ -243,87 +243,90 @@
                     </div>
                 </div>
 
-                <!-- Tab Panel 1: Interactive Slide Carousel -->
-                <div role="tabpanel" aria-labelledby="tab-preview-slide" tabindex="0" class="flex flex-col gap-3">
-                    <div class="rounded-xl p-5 border border-amber-400/25 flex flex-col justify-between min-h-[250px]"
-                         style="background: linear-gradient(145deg, #003366 0%, #070B14 75%, rgba(255, 204, 0, 0.14) 100%);">
-                        <div class="flex items-center justify-between text-[10px] font-mono">
-                            <span class="px-2 py-0.5 rounded-full bg-black/40 border border-white/10 text-amber-300 uppercase" id="demo-slide-template">cover</span>
-                            <span class="text-slate-300">Divisi Acara • <span id="demo-slide-counter">1 / 3</span></span>
+                <!-- Tab Panels Wrapper -->
+                <div class="w-full">
+                    <!-- Tab Panel 1: Interactive Slide Carousel -->
+                    <div role="tabpanel" aria-labelledby="tab-preview-slide" tabindex="0" class="flex flex-col gap-3">
+                        <div class="rounded-xl p-5 border border-amber-400/25 flex flex-col justify-between min-h-[250px]"
+                             style="background: linear-gradient(145deg, #003366 0%, #070B14 75%, rgba(255, 204, 0, 0.14) 100%);">
+                            <div class="flex items-center justify-between text-[10px] font-mono">
+                                <span class="px-2 py-0.5 rounded-full bg-black/40 border border-white/10 text-amber-300 uppercase" id="demo-slide-template">cover</span>
+                                <span class="text-slate-300">Divisi Acara • <span id="demo-slide-counter">1 / 3</span></span>
+                            </div>
+
+                            <div class="my-auto py-3 space-y-2">
+                                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400 text-slate-950" id="demo-slide-kicker">Official Event</span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-white leading-snug" id="demo-slide-headline">
+                                    National Tech Seminar: Future of Agentic AI 2026
+                                </h3>
+                                <p class="text-xs text-slate-200 leading-relaxed" id="demo-slide-body">
+                                    Pelaksanaan: 28 November 2026 • Auditorium Utama Kampus • Terbuka untuk seluruh mahasiswa.
+                                </p>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2 border-t border-white/10 text-[10px] text-slate-400 font-mono">
+                                <span>Brand: #003366 & #FFCC00</span>
+                                <span>Instrument Sans</span>
+                            </div>
                         </div>
 
-                        <div class="my-auto py-3 space-y-2">
-                            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400 text-slate-950" id="demo-slide-kicker">Official Event</span>
-                            <h3 class="text-lg sm:text-xl font-extrabold text-white leading-snug" id="demo-slide-headline">
-                                National Tech Seminar: Future of Agentic AI 2026
-                            </h3>
-                            <p class="text-xs text-slate-200 leading-relaxed" id="demo-slide-body">
-                                Pelaksanaan: 28 November 2026 • Auditorium Utama Kampus • Terbuka untuk seluruh mahasiswa.
-                            </p>
-                        </div>
-
-                        <div class="flex items-center justify-between pt-2 border-t border-white/10 text-[10px] text-slate-400 font-mono">
-                            <span>Brand: #003366 & #FFCC00</span>
-                            <span>Instrument Sans</span>
+                        <div class="flex items-center justify-between">
+                            <button type="button" id="demo-slide-prev" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200 transition-colors cursor-pointer">
+                                ← Slide Sebelumnya
+                            </button>
+                            <button type="button" id="demo-slide-next" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200 transition-colors cursor-pointer">
+                                Slide Berikutnya →
+                            </button>
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between">
-                        <button type="button" id="demo-slide-prev" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200 transition-colors cursor-pointer">
-                            ← Slide Sebelumnya
-                        </button>
-                        <button type="button" id="demo-slide-next" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200 transition-colors cursor-pointer">
-                            Slide Berikutnya →
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Tab Panel 2: Multi-Channel Copywriting -->
-                <div role="tabpanel" aria-labelledby="tab-preview-copy" hidden="until-found" class="flex-1">
-                    <div class="space-y-3">
-                        <div class="p-4 rounded-xl bg-slate-950/75 border border-indigo-500/25 space-y-1.5">
-                            <div class="flex items-center justify-between text-[11px] font-semibold text-indigo-300">
-                                <span>Instagram Feed & Korsel</span>
-                                <span class="text-[10px] font-mono text-slate-400">Tone: Formal & Akademik</span>
+                    <!-- Tab Panel 2: Multi-Channel Copywriting -->
+                    <div role="tabpanel" aria-labelledby="tab-preview-copy" hidden>
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-xl bg-slate-950/75 border border-indigo-500/25 space-y-1.5">
+                                <div class="flex items-center justify-between text-[11px] font-semibold text-indigo-300">
+                                    <span>Instagram Feed & Korsel</span>
+                                    <span class="text-[10px] font-mono text-slate-400">Tone: Formal & Akademik</span>
+                                </div>
+                                <p class="text-xs text-white font-semibold">Siapkan dirimu menghadapi era Agentic AI bersama praktisi industri!</p>
+                                <p class="text-xs text-slate-300 leading-relaxed">Himpunan Mahasiswa mengundang rekan-rekan dalam National Tech Seminar pada 28 November 2026. Dapatkan e-sertifikat resmi & sesi tanya jawab interaktif.</p>
                             </div>
-                            <p class="text-xs text-white font-semibold">Siapkan dirimu menghadapi era Agentic AI bersama praktisi industri!</p>
-                            <p class="text-xs text-slate-300 leading-relaxed">Himpunan Mahasiswa mengundang rekan-rekan dalam National Tech Seminar pada 28 November 2026. Dapatkan e-sertifikat resmi & sesi tanya jawab interaktif.</p>
-                        </div>
 
-                        <div class="p-4 rounded-xl bg-slate-950/75 border border-emerald-500/25 space-y-1.5">
-                            <div class="text-[11px] font-semibold text-emerald-300">Broadcast WhatsApp Group</div>
-                            <p class="text-xs font-mono text-slate-300 leading-relaxed">
-                                *[UNDANGAN RESMI] National Tech Seminar 2026*<br>
-                                📅 28 November 2026 | 📍 Auditorium Kampus<br>
-                                Daftar sekarang sebelum kuota penuh!
-                            </p>
+                            <div class="p-4 rounded-xl bg-slate-950/75 border border-emerald-500/25 space-y-1.5">
+                                <div class="text-[11px] font-semibold text-emerald-300">Broadcast WhatsApp Group</div>
+                                <p class="text-xs font-mono text-slate-300 leading-relaxed">
+                                    *[UNDANGAN RESMI] National Tech Seminar 2026*<br>
+                                    📅 28 November 2026 | 📍 Auditorium Kampus<br>
+                                    Daftar sekarang sebelum kuota penuh!
+                                </p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Tab Panel 3: RAG Grounding Rules -->
-                <div role="tabpanel" aria-labelledby="tab-preview-rag" hidden="until-found" class="flex-1">
-                    <div class="space-y-2.5">
-                        <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 flex items-center justify-between">
-                            <div>
-                                <div class="text-xs font-semibold text-white">Palet Warna & Tipografi Resmi</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">Primary #003366 • Secondary #FFCC00 • Font Instrument Sans</div>
+                    <!-- Tab Panel 3: RAG Grounding Rules -->
+                    <div role="tabpanel" aria-labelledby="tab-preview-rag" hidden>
+                        <div class="space-y-2.5">
+                            <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <div class="text-xs font-semibold text-white">Palet Warna & Tipografi Resmi</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">Primary #003366 • Secondary #FFCC00 • Font Instrument Sans</div>
+                                </div>
+                                <span class="text-[11px] font-mono font-semibold text-amber-300">94% Match</span>
                             </div>
-                            <span class="text-[11px] font-mono font-semibold text-amber-300">94% Match</span>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 flex items-center justify-between">
-                            <div>
-                                <div class="text-xs font-semibold text-white">SOP Kelengkapan Brief (Guardrail)</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">Wajib memuat nama acara, tanggal kegiatan, dan narahubung resmi.</div>
+                            <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <div class="text-xs font-semibold text-white">SOP Kelengkapan Brief (Guardrail)</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">Wajib memuat nama acara, tanggal kegiatan, dan narahubung resmi.</div>
+                                </div>
+                                <span class="text-[11px] font-mono font-semibold text-emerald-300">Verified</span>
                             </div>
-                            <span class="text-[11px] font-mono font-semibold text-emerald-300">Verified</span>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 flex items-center justify-between">
-                            <div>
-                                <div class="text-xs font-semibold text-white">Validasi Human-in-the-Loop</div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">Status awal: PENDING_REVIEW hingga disetujui Lead Designer.</div>
+                            <div class="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800 flex items-center justify-between">
+                                <div>
+                                    <div class="text-xs font-semibold text-white">Validasi Human-in-the-Loop</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">Status awal: PENDING_REVIEW hingga disetujui Lead Designer.</div>
+                                </div>
+                                <span class="text-[11px] font-mono font-semibold text-indigo-300">Active</span>
                             </div>
-                            <span class="text-[11px] font-mono font-semibold text-indigo-300">Active</span>
                         </div>
                     </div>
                 </div>
@@ -510,7 +513,7 @@
                             panel.removeAttribute('hidden');
                             panel.setAttribute('tabindex', '0');
                         } else {
-                            panel.setAttribute('hidden', 'until-found');
+                            panel.setAttribute('hidden', '');
                             panel.removeAttribute('tabindex');
                         }
                     }
